@@ -12245,3 +12245,397 @@ msgstr "{} غير مطالب به"
 #: hrms/hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
 msgstr "{} {} مفتوح لهذه الوظيفة."
+
+#. ai-translated; needs-native-review
+msgid "A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?"
+msgstr "يوجد بالفعل طلب توظيف لـ {0} مقدم من {1} لنفس القسم.<br> هل تريد المتابعة؟"
+
+#. ai-translated; needs-native-review
+msgid "Advance Account Required"
+msgstr "حساب السلفة مطلوب"
+
+#. ai-translated; needs-native-review
+msgid "Advance Account is mandatory. Please set the {0} in the Company {1} and submit this document."
+msgstr "حساب السلفة إلزامي. يرجى تحديد {0} في الشركة {1} واعتماد هذا المستند."
+
+#. ai-translated; needs-native-review
+msgid "Allow Leave Application After (Calendar Days)"
+msgstr "السماح بطلب الإجازة بعد (أيام تقويمية)"
+
+#. ai-translated; needs-native-review
+msgid "Annual CTC"
+msgstr "التكلفة الإجمالية السنوية على الشركة"
+
+#. ai-translated; needs-native-review
+msgid "Application Web Form Route"
+msgstr "مسار نموذج ويب الطلب"
+
+#. ai-translated; needs-native-review
+msgid "Assignment Date: "
+msgstr "تاريخ التعيين:"
+
+#. ai-translated; needs-native-review
+msgid "Assignment Starts From"
+msgstr "يبدأ التعيين من"
+
+#. ai-translated; needs-native-review
+msgid "Assignment start date cannot be outside holiday list dates"
+msgstr "لا يمكن أن يكون تاريخ بدء التعيين خارج تواريخ قائمة العطلات"
+
+#. ai-translated; needs-native-review
+msgid "Attendance marked successfully."
+msgstr "تم تسجيل الحضور بنجاح."
+
+#. ai-translated; needs-native-review
+msgid "Base, Variable & Leave Encashment"
+msgstr "الأساسي والمتغير وصرف الإجازات"
+
+#. ai-translated; needs-native-review
+msgid "Benefit Application"
+msgstr "طلب مزايا"
+
+#. ai-translated; needs-native-review
+msgid "Benefit Claim"
+msgstr "مطالبة مزايا"
+
+#. ai-translated; needs-native-review
+msgid "Boarding Status"
+msgstr "حالة الإلحاق بالعمل"
+
+#. ai-translated; needs-native-review
+msgid "Body"
+msgstr "النص"
+
+#. ai-translated; needs-native-review
+msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
+msgstr "تسجيل الحضور الجماعي قيد التنفيذ بالفعل للموظف {0}. يمكنك متابعة حالة المهمة {1}"
+
+#. ai-translated; needs-native-review
+msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
+msgstr "تم إدراج تسجيل الحضور الجماعي في مهمة خلفية. قد يستغرق ذلك بعض الوقت. يمكنك متابعة حالة المهمة {0}"
+
+#. ai-translated; needs-native-review
+msgid "CTC Missing for Employee"
+msgstr "التكلفة الإجمالية على الشركة غير محددة للموظف"
+
+#. ai-translated; needs-native-review
+msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
+msgstr "تم تغيير حالة النصف الآخر من {0} إلى {1} عبر طلب الحضور لأن الحالة نصف يوم"
+
+#. ai-translated; needs-native-review
+msgid ""
+"Choose how the hourly overtime amount is calculated:\n"
+"<ol style=\"padding-left:15px\"><li>Fixed Hourly Rate: A fixed, manually entered hourly rate.</li>\n"
+"<li>Salary Component-Based:\n"
+"\n"
+"(Sum of selected component amounts) ÷ (Payment Days) ÷ (Standard Daily Hours)</li></ol>"
+msgstr ""
+"اختر طريقة احتساب مبلغ العمل الإضافي بالساعة:\n"
+"<ol style=\"padding-left:15px\"><li>معدل ثابت للساعة: معدل ثابت للساعة يتم إدخاله يدويا.</li>\n"
+"<li>بناء على مكونات الراتب:\n"
+"\n"
+"(مجموع مبالغ المكونات المحددة) ÷ (أيام الدفع) ÷ (ساعات العمل اليومية المعيارية)</li></ol>"
+
+#. ai-translated; needs-native-review
+msgid "Create Job Offer"
+msgstr "إنشاء عرض وظيفي"
+
+#. ai-translated; needs-native-review
+msgid "Current Password"
+msgstr "كلمة المرور الحالية"
+
+#. ai-translated; needs-native-review
+msgid "Duplicate Assignment"
+msgstr "تعيين مكرر"
+
+#. ai-translated; needs-native-review
+msgid "Employee CTC Break-up"
+msgstr "تفصيل التكلفة الإجمالية على الشركة للموظف"
+
+#. ai-translated; needs-native-review
+msgid "Employee Company"
+msgstr "شركة الموظف"
+
+#. ai-translated; needs-native-review
+msgid "Employee Exit"
+msgstr "إنهاء خدمة الموظف"
+
+#. ai-translated; needs-native-review
+msgid "Employee Hours Utilization"
+msgstr "استغلال ساعات الموظف"
+
+#. ai-translated; needs-native-review
+msgid "Employee not found"
+msgstr "الموظف غير موجود"
+
+#. ai-translated; needs-native-review
+msgid "Employees on leave this month"
+msgstr "الموظفون في إجازة هذا الشهر"
+
+#. ai-translated; needs-native-review
+msgid "Employees on leave today"
+msgstr "الموظفون في إجازة اليوم"
+
+#. ai-translated; needs-native-review
+msgid "Enter Interview Type"
+msgstr "أدخل نوع المقابلة"
+
+#. ai-translated; needs-native-review
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr "أدخل بريدك الإلكتروني وسنرسل لك رابطا لإعادة تعيين كلمة المرور."
+
+#. ai-translated; needs-native-review
+msgid "Exemption Declaration"
+msgstr "إقرار الإعفاء"
+
+#. ai-translated; needs-native-review
+msgid "Exemption Submission Proof"
+msgstr "إثبات تقديم الإعفاء"
+
+#. ai-translated; needs-native-review
+msgid "Expenses Settings"
+msgstr "إعدادات المصروفات"
+
+#. ai-translated; needs-native-review
+msgid "Failed to send reset link"
+msgstr "فشل إرسال رابط إعادة التعيين"
+
+#. ai-translated; needs-native-review
+msgid "Failed to update password"
+msgstr "فشل تحديث كلمة المرور"
+
+#. ai-translated; needs-native-review
+msgid "Formula/Amount"
+msgstr "الصيغة/المبلغ"
+
+#. ai-translated; needs-native-review
+msgid "From and to dates are mandatory for recurring type additional salaries."
+msgstr "تاريخا البداية والنهاية إلزاميان للرواتب الإضافية من النوع المتكرر."
+
+#. ai-translated; needs-native-review
+msgid "HR Setup"
+msgstr "إعداد الموارد البشرية"
+
+#. ai-translated; needs-native-review
+msgid "Holiday List Assignment"
+msgstr "تعيين قائمة العطلات"
+
+#. ai-translated; needs-native-review
+msgid "Holiday List Assignment for {0} already exists for date {1}: {2}"
+msgstr "يوجد بالفعل تعيين قائمة عطلات لـ {0} للتاريخ {1}: {2}"
+
+#. ai-translated; needs-native-review
+msgid "Holiday List End"
+msgstr "نهاية قائمة العطلات"
+
+#. ai-translated; needs-native-review
+msgid "Holiday List Start"
+msgstr "بداية قائمة العطلات"
+
+#. ai-translated; needs-native-review
+msgid "Holidays in this month"
+msgstr "العطلات في هذا الشهر"
+
+#. ai-translated; needs-native-review
+msgid "Include Shift Attendance Without Checkins"
+msgstr "تضمين حضور الوردية بدون تسجيلات حضور"
+
+#. ai-translated; needs-native-review
+msgid "Income Tax Slab: "
+msgstr "شريحة ضريبة الدخل:"
+
+#. ai-translated; needs-native-review
+msgid "Interview Type Name"
+msgstr "اسم نوع المقابلة"
+
+#. ai-translated; needs-native-review
+msgid "Interview Type {0} is only applicable for the Designation {1}"
+msgstr "نوع المقابلة {0} ينطبق فقط على المسمى الوظيفي {1}"
+
+#. ai-translated; needs-native-review
+msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
+msgstr "نوع المقابلة {0} مخصص فقط للمسمى الوظيفي {1}. تقدم المتقدم للوظيفة للدور {2}"
+
+#. ai-translated; needs-native-review
+msgid "Invalid employee filter: {0}"
+msgstr "تصفية موظف غير صالحة: {0}"
+
+#. ai-translated; needs-native-review
+msgid "Invalid shift filter: {0}"
+msgstr "تصفية وردية غير صالحة: {0}"
+
+#. ai-translated; needs-native-review
+msgid "Job Applicants are not allowed to appear twice for the same Interview Type. Interview {0} already scheduled for Job Applicant {1}"
+msgstr "لا يُسمح للمتقدمين للوظيفة بالحضور مرتين لنفس نوع المقابلة. المقابلة {0} مجدولة بالفعل للمتقدم للوظيفة {1}"
+
+#. ai-translated; needs-native-review
+msgid "Job Portal"
+msgstr "بوابة الوظائف"
+
+#. ai-translated; needs-native-review
+msgid "Leave Balance Summary"
+msgstr "ملخص رصيد الإجازات"
+
+#. ai-translated; needs-native-review
+msgid "Leave Settings"
+msgstr "إعدادات الإجازات"
+
+#. ai-translated; needs-native-review
+msgid "Mandatory fields required in {0}"
+msgstr "حقول إلزامية مطلوبة في {0}"
+
+#. ai-translated; needs-native-review
+msgid "Minimum calendar days required since Date of Joining to apply for this leave"
+msgstr "الحد الأدنى للأيام التقويمية المطلوبة منذ تاريخ الالتحاق لطلب هذه الإجازة"
+
+#. ai-translated; needs-native-review
+msgid "Missing value for filters"
+msgstr "قيمة مفقودة للتصفية"
+
+#. ai-translated; needs-native-review
+msgid "New passwords do not match"
+msgstr "كلمتا المرور الجديدتان غير متطابقتين"
+
+#. ai-translated; needs-native-review
+msgid "No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}"
+msgstr "لم يتم العثور على قائمة عطلات للموظف {0} أو شركته {1} للتاريخ {2}. يرجى التعيين من خلال {3}"
+
+#. ai-translated; needs-native-review
+msgid "No attendance records to create due to following reasons"
+msgstr "لا توجد سجلات حضور لإنشائها للأسباب التالية"
+
+#. ai-translated; needs-native-review
+msgid "No login methods are available. Please contact your administrator."
+msgstr "لا توجد طرق تسجيل دخول متاحة. يرجى الاتصال بالمسؤول."
+
+#. ai-translated; needs-native-review
+msgid "Open Resume in New Tab"
+msgstr "فتح السيرة الذاتية في علامة تبويب جديدة"
+
+#. ai-translated; needs-native-review
+msgid "Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}"
+msgstr "تم تعطيل استبدال مبلغ هيكل الراتب لأن مكون الراتب: {0} ليس جزءا من هيكل الراتب: {1}"
+
+#. ai-translated; needs-native-review
+msgid "Password reset link has been sent to your email."
+msgstr "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني."
+
+#. ai-translated; needs-native-review
+msgid "Pay Details"
+msgstr "تفاصيل الراتب"
+
+#. ai-translated; needs-native-review
+msgid "Payroll date is mandatory for non-recurring type additional salaries."
+msgstr "تاريخ كشف الرواتب إلزامي للرواتب الإضافية من النوع غير المتكرر."
+
+#. ai-translated; needs-native-review
+msgid "Percent of CTC (%)"
+msgstr "النسبة المئوية من التكلفة الإجمالية على الشركة (%)"
+
+#. ai-translated; needs-native-review
+msgid "Please enter a valid email address"
+msgstr "يرجى إدخال بريد إلكتروني صالح"
+
+#. ai-translated; needs-native-review
+msgid "Please enter your email address"
+msgstr "يرجى إدخال بريدك الإلكتروني"
+
+#. ai-translated; needs-native-review
+msgid "Please fill all fields"
+msgstr "يرجى ملء جميع الحقول"
+
+#. ai-translated; needs-native-review
+msgid "Please set cost to company(CTC) for employee {0} in the {1}"
+msgstr "يرجى تحديد التكلفة الإجمالية على الشركة (CTC) للموظف {0} في {1}"
+
+#. ai-translated; needs-native-review
+msgid "Please set employee's total cost to company to see CTC breakup."
+msgstr "يرجى تحديد إجمالي التكلفة على الشركة للموظف لعرض تفصيل التكلفة الإجمالية."
+
+#. ai-translated; needs-native-review
+msgid "Please set the Advance Account {0} or in {1}"
+msgstr "يرجى تحديد حساب السلفة {0} أو في {1}"
+
+#. ai-translated; needs-native-review
+msgid "Please set {0} to get CTC report"
+msgstr "يرجى تحديد {0} للحصول على تقرير التكلفة الإجمالية على الشركة"
+
+#. ai-translated; needs-native-review
+msgid "Salary Structure: "
+msgstr "هيكل الراتب:"
+
+#. ai-translated; needs-native-review
+msgid "See CTC Break-up"
+msgstr "عرض تفصيل التكلفة الإجمالية على الشركة"
+
+#. ai-translated; needs-native-review
+msgid "Select Interview Type First"
+msgstr "اختر نوع المقابلة أولا"
+
+#. ai-translated; needs-native-review
+msgid "Select if any of the days selected for request are holidays"
+msgstr "حدد ما إذا كان أي من الأيام المختارة للطلب عطلات"
+
+#. ai-translated; needs-native-review
+msgid "Selected employee advance is not of employee {0}"
+msgstr "سلفة الموظف المختارة ليست للموظف {0}"
+
+#. ai-translated; needs-native-review
+msgid "Selected employee advance is not of employee {}"
+msgstr "سلفة الموظف المختارة ليست للموظف {}"
+
+#. ai-translated; needs-native-review
+msgid "Send Reset Link"
+msgstr "إرسال رابط إعادة التعيين"
+
+#. ai-translated; needs-native-review
+msgid "Shift and Attendance"
+msgstr "الورديات والحضور"
+
+#. ai-translated; needs-native-review
+msgid "Shortlist"
+msgstr "القائمة المختصرة"
+
+#. ai-translated; needs-native-review
+msgid "Shortlisted"
+msgstr "مدرج في القائمة المختصرة"
+
+#. ai-translated; needs-native-review
+msgid "Template Name"
+msgstr "اسم القالب"
+
+#. ai-translated; needs-native-review
+msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
+msgstr "توجد ورديات متعددة معينة للموظف لنفس الفترة. يرجى تحديد الوردية"
+
+#. ai-translated; needs-native-review
+msgid "Total Cost To Company (CTC)"
+msgstr "إجمالي التكلفة على الشركة (CTC)"
+
+#. ai-translated; needs-native-review
+msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
+msgstr "تم تحديث حالة النصف الآخر من {0} إلى {1} للتاريخ {2} في سجل الحضور {3}"
+
+#. ai-translated; needs-native-review
+msgid "View Job Offer"
+msgstr "عرض العرض الوظيفي"
+
+#. ai-translated; needs-native-review
+msgid "Your password has been updated."
+msgstr "تم تحديث كلمة المرور الخاصة بك."
+
+#. ai-translated; needs-native-review
+msgid "action"
+msgstr "إجراء"
+
+#. ai-translated; needs-native-review
+msgid "here"
+msgstr "هنا"
+
+#. ai-translated; needs-native-review
+msgid "reason"
+msgstr "سبب"
+
+#. ai-translated; needs-native-review
+msgid "{0} applicable after {1} calendar days"
+msgstr "{0} ينطبق بعد {1} أيام تقويمية"
