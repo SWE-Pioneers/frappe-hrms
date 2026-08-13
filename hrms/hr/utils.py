@@ -9,7 +9,7 @@ from frappe import _, qb
 from frappe.model.document import Document
 from frappe.query_builder import Criterion
 from frappe.query_builder.custom import ConstantColumn
-from frappe.query_builder.functions import Count
+from frappe.query_builder.functions import Count, Sum
 from frappe.utils import (
 	add_days,
 	add_months,
@@ -202,28 +202,18 @@ def validate_dates(doc, from_date, to_date, restrict_future_dates=True):
 
 
 def validate_overlap(doc, from_date, to_date, company=None):
-	query = """
-		select name
-		from `tab{0}`
-		where name != %(name)s
-		"""
-	query += get_doc_condition(doc.doctype)
-
 	if not doc.name:
 		# hack! if name is null, it could cause problems with !=
 		doc.name = "New " + doc.doctype
 
-	overlap_doc = frappe.db.sql(
-		query.format(doc.doctype),
-		{
-			"employee": doc.get("employee"),
-			"from_date": from_date,
-			"to_date": to_date,
-			"name": doc.name,
-			"company": company,
-		},
-		as_dict=1,
-	)
+	table = frappe.qb.DocType(doc.doctype)
+	query = frappe.qb.from_(table).select(table.name).where(table.name != doc.name)
+
+	condition = get_doc_condition(doc.doctype, table, doc.get("employee"), from_date, to_date, company)
+	if condition is not None:
+		query = query.where(condition)
+
+	overlap_doc = query.run(as_dict=True)
 
 	if overlap_doc:
 		if doc.get("employee"):
@@ -233,16 +223,23 @@ def validate_overlap(doc, from_date, to_date, company=None):
 		throw_overlap_error(doc, exists_for, overlap_doc[0].name, from_date, to_date)
 
 
-def get_doc_condition(doctype):
+def get_doc_condition(doctype, table, employee, from_date, to_date, company):
 	if doctype == "Compensatory Leave Request":
-		return "and employee = %(employee)s and docstatus < 2 \
-		and (work_from_date between %(from_date)s and %(to_date)s \
-		or work_end_date between %(from_date)s and %(to_date)s \
-		or (work_from_date < %(from_date)s and work_end_date > %(to_date)s))"
+		return (
+			(table.employee == employee)
+			& (table.docstatus < 2)
+			& (
+				table.work_from_date.between(from_date, to_date)
+				| table.work_end_date.between(from_date, to_date)
+				| ((table.work_from_date < from_date) & (table.work_end_date > to_date))
+			)
+		)
 	elif doctype == "Leave Period":
-		return "and company = %(company)s and (from_date between %(from_date)s and %(to_date)s \
-			or to_date between %(from_date)s and %(to_date)s \
-			or (from_date < %(from_date)s and to_date > %(to_date)s))"
+		return (table.company == company) & (
+			table.from_date.between(from_date, to_date)
+			| table.to_date.between(from_date, to_date)
+			| ((table.from_date < from_date) & (table.to_date > to_date))
+		)
 
 
 def throw_overlap_error(doc, exists_for, overlap_doc, from_date, to_date):
@@ -310,18 +307,20 @@ def get_total_exemption_amount(declarations):
 
 @frappe.whitelist()
 def get_leave_period(from_date: str | datetime.date, to_date: str | datetime.date, company: str):
-	leave_period = frappe.db.sql(
-		"""
-		select name, from_date, to_date
-		from `tabLeave Period`
-		where company=%(company)s and is_active=1
-			and (from_date between %(from_date)s and %(to_date)s
-				or to_date between %(from_date)s and %(to_date)s
-				or (from_date < %(from_date)s and to_date > %(to_date)s))
-	""",
-		{"from_date": from_date, "to_date": to_date, "company": company},
-		as_dict=1,
-	)
+	LeavePeriod = frappe.qb.DocType("Leave Period")
+	leave_period = (
+		frappe.qb.from_(LeavePeriod)
+		.select(LeavePeriod.name, LeavePeriod.from_date, LeavePeriod.to_date)
+		.where(
+			(LeavePeriod.company == company)
+			& (LeavePeriod.is_active == 1)
+			& (
+				LeavePeriod.from_date[from_date:to_date]
+				| LeavePeriod.to_date[from_date:to_date]
+				| ((LeavePeriod.from_date < from_date) & (LeavePeriod.to_date > to_date))
+			)
+		)
+	).run(as_dict=1)
 
 	if leave_period:
 		return leave_period
@@ -676,31 +675,34 @@ def get_salary_assignments(employee, payroll_period):
 
 def get_sal_slip_total_benefit_given(employee, payroll_period, component=False):
 	total_given_benefit_amount = 0
-	query = """
-	select sum(sd.amount) as total_amount
-	from `tabSalary Slip` ss, `tabSalary Detail` sd
-	where ss.employee=%(employee)s
-	and ss.docstatus = 1 and ss.name = sd.parent
-	and sd.is_flexible_benefit = 1 and sd.parentfield = "earnings"
-	and sd.parenttype = "Salary Slip"
-	and (ss.start_date between %(start_date)s and %(end_date)s
-		or ss.end_date between %(start_date)s and %(end_date)s
-		or (ss.start_date < %(start_date)s and ss.end_date > %(end_date)s))
-	"""
+	start_date = payroll_period.start_date
+	end_date = payroll_period.end_date
+
+	ss = frappe.qb.DocType("Salary Slip")
+	sd = frappe.qb.DocType("Salary Detail")
+	query = (
+		frappe.qb.from_(ss)
+		.from_(sd)
+		.select(Sum(sd.amount).as_("total_amount"))
+		.where(
+			(ss.employee == employee)
+			& (ss.docstatus == 1)
+			& (ss.name == sd.parent)
+			& (sd.is_flexible_benefit == 1)
+			& (sd.parentfield == "earnings")
+			& (sd.parenttype == "Salary Slip")
+			& (
+				ss.start_date.between(start_date, end_date)
+				| ss.end_date.between(start_date, end_date)
+				| ((ss.start_date < start_date) & (ss.end_date > end_date))
+			)
+		)
+	)
 
 	if component:
-		query += "and sd.salary_component = %(component)s"
+		query = query.where(sd.salary_component == component)
 
-	sum_of_given_benefit = frappe.db.sql(
-		query,
-		{
-			"employee": employee,
-			"start_date": payroll_period.start_date,
-			"end_date": payroll_period.end_date,
-			"component": component,
-		},
-		as_dict=True,
-	)
+	sum_of_given_benefit = query.run(as_dict=True)
 
 	if sum_of_given_benefit and flt(sum_of_given_benefit[0].total_amount) > 0:
 		total_given_benefit_amount = sum_of_given_benefit[0].total_amount
@@ -766,28 +768,22 @@ def calculate_tax_with_marginal_relief(tax_slab, tax_amount, annual_taxable_earn
 
 def get_previous_claimed_amount(employee, payroll_period, non_pro_rata=False, component=False):
 	total_claimed_amount = 0
-	query = """
-	select sum(claimed_amount) as 'total_amount'
-	from `tabEmployee Benefit Claim`
-	where employee=%(employee)s
-	and docstatus = 1
-	and (claim_date between %(start_date)s and %(end_date)s)
-	"""
-	if non_pro_rata:
-		query += "and pay_against_benefit_claim = 1"
-	if component:
-		query += "and earning_component = %(component)s"
-
-	sum_of_claimed_amount = frappe.db.sql(
-		query,
-		{
-			"employee": employee,
-			"start_date": payroll_period.start_date,
-			"end_date": payroll_period.end_date,
-			"component": component,
-		},
-		as_dict=True,
+	ebc = frappe.qb.DocType("Employee Benefit Claim")
+	query = (
+		frappe.qb.from_(ebc)
+		.select(Sum(ebc.claimed_amount).as_("total_amount"))
+		.where(
+			(ebc.employee == employee)
+			& (ebc.docstatus == 1)
+			& (ebc.claim_date.between(payroll_period.start_date, payroll_period.end_date))
+		)
 	)
+	if non_pro_rata:
+		query = query.where(ebc.pay_against_benefit_claim == 1)
+	if component:
+		query = query.where(ebc.earning_component == component)
+
+	sum_of_claimed_amount = query.run(as_dict=True)
 	if sum_of_claimed_amount and flt(sum_of_claimed_amount[0].total_amount) > 0:
 		total_claimed_amount = sum_of_claimed_amount[0].total_amount
 	return total_claimed_amount
@@ -1074,27 +1070,23 @@ def get_semester_end(date):
 		return add_months(get_year_ending(date), -6)
 
 
+def get_complete_month_count(date, effective_from):
+	"""Returns count of complete months from effective_from to date, accounting for day-of-month."""
+	month_count = (date.year - effective_from.year) * 12 + (date.month - effective_from.month)
+	# ignore a smaller day caused by a shorter month (e.g. 31st -> 28th)
+	if date.day < effective_from.day and date != get_last_day(date):
+		month_count -= 1
+	return month_count
+
+
 def get_half_year_periods(date, effective_from):
-	"""
-	Compute the half-year period relative to effective_from,
-	NOT relative to the calendar year.
-
-	Example:
-		effective_from = 01-Apr-2026
-		date           = 01-Apr-2026
-		→ period_start = 01-Apr-2026, period_end = 30-Sep-2026
-
-		date           = 01-Oct-2026
-		→ period_start = 01-Oct-2026, period_end = 31-Mar-2027
-	"""
+	"""Return (start, end) of the half-year period containing date, relative to effective_from."""
 	effective_from = getdate(effective_from)
 	date = getdate(date)
 
-	# Find how many full 6-month periods have elapsed since effective_from
-	months_elapsed = (date.year - effective_from.year) * 12 + (date.month - effective_from.month)
-	periods_elapsed = months_elapsed // 6
+	half_years_passed = get_complete_month_count(date, effective_from) // 6
 
-	half_year_start = add_months(effective_from, periods_elapsed * 6)
+	half_year_start = add_months(effective_from, half_years_passed * 6)
 	half_year_end = add_days(add_months(half_year_start, 6), -1)
 
 	return half_year_start, half_year_end
